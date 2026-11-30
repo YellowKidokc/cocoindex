@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theophysics Cosmos — Dual-Projection Knowledge Atlas</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.4/cytoscape.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape-dagre/2.5.0/cytoscape-dagre.min.js"></script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-nebula: radial-gradient(circle at 50% 25%, rgba(212,175,55,0.06) 0%, rgba(14,20,33,0.5) 45%, #07090e 100%);
+      --panel: #0d121d;
+      --panel-glass: rgba(13, 18, 29, 0.88);
+      --border: #1e2638;
+      --border-hi: rgba(212,175,55,0.35);
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --gold: #d4af37;
+      --gold-glow: rgba(212, 175, 55, 0.28);
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --purple: #a855f7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: var(--bg-nebula);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP BAR / BRAND HEADER */
+    header.topbar {
+      height: 60px;
+      background: var(--panel-glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 14px;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-symbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #272111, #121008);
+      border: 1px solid var(--border-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .brand-subtitle {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .vdiv { width: 1px; height: 26px; background: var(--border); margin: 0 4px; }
+
+    /* SEARCH BARS */
+    .search-wrap {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      height: 36px;
+      background: #090d15;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0 14px 0 34px;
+      color: var(--text);
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-hi);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* TOPIC PILLS FILTER */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .pill {
+      background: #111724;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px 11px;
+      font-size: 11px;
+      color: var(--text-dim);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill:hover, .pill.active {
+      color: #fff;
+      background: #1a2235;
+      border-color: var(--border-hi);
+    }
+    .pill.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* MODE TOGGLE */
+    .mode-toggle {
+      display: flex;
+      background: #090d15;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* MAIN WORKSPACE */
+    .main-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* CYTOSCAPE CANVAS */
+    #cy {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: transparent;
+    }
+
+    /* QUICK CONTROLS BAR (Bottom Left) */
+    .canvas-hud {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 50;
+      background: var(--panel-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .hud-btn {
+      background: #151c2c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .hud-btn:hover {
+      border-color: var(--border-hi);
+      color: var(--gold);
+    }
+
+    /* RIGHT DRAWER / NODE INSPECTOR */
+    aside.inspector {
+      background: var(--panel-glass);
+      backdrop-filter: blur(18px);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 90;
+    }
+
+    /* DRAWER HEADER */
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .node-badge {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .badge-gravity { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--border-hi); }
+    .badge-seeker { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+    .badge-physics { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+
+    .node-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 6px 0;
+      line-height: 1.3;
+    }
+    .node-subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* AUDIO / VIDEO HOOK BAR */
+    .media-player-bar {
+      margin: 12px 16px 0 16px;
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 0;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .audio-info {
+      flex: 1;
+      font-size: 11px;
+    }
+    .audio-title { color: #fff; font-weight: 600; }
+    .audio-duration { color: var(--text-muted); font-size: 10px; }
+
+    /* DRAWER TABS */
+    .drawer-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-top: 14px;
+      padding: 0 16px;
+    }
+    .d-tab {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .d-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* DRAWER CONTENT SECTIONS */
+    .drawer-body {
+      padding: 16px;
+      flex: 1;
+    }
+    .card-block {
+      background: #090e18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-text {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .scripture-quote {
+      font-style: italic;
+      border-left: 2px solid var(--gold);
+      padding-left: 10px;
+      color: #e2e8f0;
+      margin: 8px 0;
+    }
+    .scripture-ref {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .action-btn {
+      width: 100%;
+      padding: 9px;
+      background: #141c2c;
+      border: 1px solid var(--border-hi);
+      color: var(--gold);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .action-btn:hover {
+      background: #1a253a;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    /* EMPTY STATE GUIDE */
+    .empty-state {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--text-dim);
+    }
+    .empty-icon {
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COSMIC HEADER -->
+  <header class="topbar">
+    <a href="#" class="brand">
+      <div class="brand-symbol">χ</div>
+      <div>
+        <div class="brand-title">Faith Thru Physics</div>
+        <div class="brand-subtitle">Cosmic Knowledge Atlas</div>
+      </div>
+    </a>
+
+    <div class="vdiv"></div>
+
+    <!-- DUAL ENTRANCE SEARCH -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search questions (e.g., 'suffering', 'resurrection') or laws...">
+    </div>
+
+    <!-- CORE PRINCIPLE CLUSTER PILLS -->
+    <div class="filter-pills" id="clusterPills">
+      <button class="pill active" data-cluster="all">All Cosmos</button>
+      <button class="pill" data-cluster="resurrection">✝ The Resurrection</button>
+      <button class="pill" data-cluster="gravity_grace">⚖ Gravity & Grace</button>
+      <button class="pill" data-cluster="logos_math">🌌 Logos & Math</button>
+      <button class="pill" data-cluster="fall_entropy">💔 Fall & Entropy</button>
+      <button class="pill" data-cluster="master_eq">⚡ Master Equation</button>
+    </div>
+
+    <div class="vdiv"></div>
+
+    <!-- PROJECTION SWITCHER -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btnSeeker">Seeker / Heart</button>
+      <button class="mode-btn" id="btnAcademic">Academic / Rigor</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-container">
+
+    <!-- GRAPH CANVAS -->
+    <div id="cy"></div>
+
+    <!-- CANVAS HUD -->
+    <div class="canvas-hud">
+      <button class="hud-btn" id="btnFit">Center View</button>
+      <button class="hud-btn" id="btnRecenter">Reset Cosmos</button>
+      <span>• Double-click background to un-fade</span>
+    </div>
+
+    <!-- DUAL PROJECTION INSPECTOR DRAWER -->
+    <aside class="inspector" id="inspectorDrawer">
+
+      <!-- DEFAULT GUIDED TOUR -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🪐</div>
+        <h3 style="color:#fff;margin:0 0 8px 0;">The Knowledge Cosmos</h3>
+        <p style="font-size:12px;line-height:1.6;">
+          Every glowing sun is a <strong>Core Principle</strong>.
+          The orbiting moons are <strong>Seeker Questions</strong> and <strong>Physical Laws</strong> that share the exact same underlying truth.
+        </p>
+        <p style="font-size:11px;color:var(--gold);margin-top:14px;">
+          Click any node or topic pill above to start navigating.
+        </p>
+      </div>
+
+      <!-- ACTIVE NODE CONTENT (Dynamically populated) -->
+      <div id="nodeDetail" style="display:none;">
+
+        <div class="drawer-header">
+          <div class="node-badge badge-gravity" id="nodeBadge">Core Principle</div>
+          <h2 class="node-title" id="nodeTitle">The Resurrection Vector</h2>
+          <p class="node-subtitle" id="nodeSubtitle">Overcoming physical entropy and moral death</p>
+        </div>
+
+        <!-- 30-SECOND HOOK AUDIO PLAYER -->
+        <div class="media-player-bar">
+          <button class="play-btn" id="audioPlayBtn">▶</button>
+          <div class="audio-info">
+            <div class="audio-title" id="audioTitle">30-Second Audio Briefing</div>
+            <div class="audio-duration">Narrated by David Lowe · 0:42</div>
+          </div>
+        </div>
+
+        <!-- DUAL PROJECTION TABS -->
+        <div class="drawer-tabs">
+          <div class="d-tab active" id="tabSeeker">Heart / Life Question</div>
+          <div class="d-tab" id="tabAcademic">Rigor / Formal Proof</div>
+        </div>
+
+        <div class="drawer-body">
+
+          <!-- SEEKER TAB BODY -->
+          <div id="viewSeeker">
+            <div class="card-block">
+              <div class="card-label">The Plain English Answer</div>
+              <div class="card-text" id="seekerAnswer">Loading answer...</div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">Relatable Real-Life Analogy</div>
+              <div class="card-text" id="seekerAnalogy">Loading analogy...</div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">Scripture Anchor</div>
+              <div class="scripture-quote" id="seekerScripture">Loading scripture...</div>
+              <div class="scripture-ref" id="seekerRef">—</div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">The Honest Objection</div>
+              <div class="card-text" id="seekerObjection" style="color:#f87171;">Loading objection...</div>
+            </div>
+
+            <button class="action-btn" id="btnDeepDive">
+              <span>Show Me The Full Reasoning & Papers</span> →
+            </button>
+          </div>
+
+          <!-- ACADEMIC TAB BODY -->
+          <div id="viewAcademic" style="display:none;">
+            <div class="card-block">
+              <div class="card-label">Typed Truth Coordinate</div>
+              <div class="card-text" style="font-family:var(--mono);font-size:12px;" id="acadCoordinate">
+                series: JREV.07.VERDICT<br>
+                predicate: HISTORICAL_EMPIRICAL<br>
+                status: ADMITTED_TO_CANON
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">Formal Definition / Invariant</div>
+              <div class="card-text" style="font-family:var(--mono);font-size:11px;background:#05070c;padding:8px;border-radius:4px;" id="acadFormal">
+                dχ/dt > 0 over [t_grave, t_ascension]<br>
+                Entropy reversal via external non-local forcing term β(t)
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">Lean 4 Verification Status</div>
+              <div class="card-text" id="acadLean">
+                <span style="color:var(--green);font-weight:bold;">✔ Zero-Veto Invariant Proven</span> in Lean 4 (mathlib).<br>
+                Boundary condition: requires non-zero external source η > 0.
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-label">Falsifiers & Negative Controls</div>
+              <div class="card-text" id="acadFalsifier">
+                Discovery of original mortal remains would decisively falsify this node. Negative control verified across naturalistic hallucination hypotheses.
+              </div>
+            </div>
+
+            <button class="action-btn" onclick="alert('Linking to full paper repository...')">
+              <span>View Source Markdown Dossier</span> 📄
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- GRAPH DATA & LOGIC -->
+  <script>
+    // CORE PRINCIPLES & SEEKER SATELLITES SEED DATA
+    const cosmosData = {
+      nodes: [
+        // SUN 1: THE RESURRECTION
+        { data: { id: 'core_resurrection', label: 'The Resurrection', type: 'sun', cluster: 'resurrection', subtitle: 'The Victory over Physical & Moral Entropy' } },
+        { data: { id: 'q_death_end', label: 'Is death really the end?', type: 'seeker', cluster: 'resurrection',
+          answer: 'Death is the physical ceiling of a closed thermodynamic system. The resurrection is the historic revelation that our universe is open, not closed.',
+          analogy: 'Imagine a character inside a video game trying to escape a computer crash. They cannot do it from inside the code—only the programmer typing from outside can restore the saved state.',
+          scripture: '"Death has been swallowed up in victory. Where, O death, is your victory?"', ref: '1 Corinthians 15:54-55',
+          objection: 'People do not rise from the dead in repeatable lab tests.',
+          coordinate: 'JREV.07.VERDICT · HISTORICAL_MINIMAL_FACTS'
+        }},
+        { data: { id: 'q_forgiveness', label: 'Can I really be forgiven?', type: 'seeker', cluster: 'resurrection',
+          answer: 'Forgiveness is not pretending the damage did not happen. It is having the debt absorbed by the external source so your ledger is cleared.',
+          analogy: 'If you break a priceless window you cannot afford to replace, forgiveness is not saying the glass is unbroken—it is the homeowner paying for the replacement themselves so you do not go to prison.',
+          scripture: '"He canceled the record of the charges against us and took it away by nailing it to the cross."', ref: 'Colossians 2:14',
+          objection: 'Why does someone else have to suffer for what I did wrong?',
+          coordinate: 'MEQU.05.DEBT · CONSERVATION_OF_MORAL_COST'
+        }},
+
+        // SUN 2: GRAVITY & GRACE
+        { data: { id: 'core_gravity', label: 'Gravity & Grace', type: 'sun', cluster: 'gravity_grace', subtitle: 'Law 01: You cannot lift yourself from the inside' } },
+        { data: { id: 'q_why_fail', label: 'Why do I fail even when I try hard?', type: 'seeker', cluster: 'gravity_grace',
+          answer: 'Willpower alone inside a gravitational field cannot generate escape velocity without an external propulsion force.',
+          analogy: 'A person standing at the bottom of a deep well cannot pull on their own shoelaces to float out. Effort is real, but you require an external ladder.',
+          scripture: '"For by grace you have been saved through faith. And this is not your own doing; it is the gift of God."', ref: 'Ephesians 2:8',
+          objection: 'Self-help and discipline make people better all the time without religion.',
+          coordinate: 'LAW.01.GRAVITATION · NON_SELF_SUFFICIENT_COHERENCE'
+        }},
+        { data: { id: 'q_does_god_see', label: 'Does God see me in my weakness?', type: 'seeker', cluster: 'gravity_grace',
+          answer: 'Gravity acts on every single mass regardless of size or importance. Grace is even more intimate—it couples to genuine need rather than boasting.',
+          analogy: 'A mother does not ignore her child crying in the dark just because there are other people in the house.',
+          scripture: '"The Lord is near to the brokenhearted and saves the crushed in spirit."', ref: 'Psalm 34:18',
+          objection: 'In an unimaginably vast universe with 2 trillion galaxies, it is arrogant to think God cares about me.',
+          coordinate: 'AX.035.WITNESS · PARTICIPATORY_OBSERVER'
+        }},
+
+        // SUN 3: LOGOS & INFORMATION
+        { data: { id: 'core_logos', label: 'Logos & Information', type: 'sun', cluster: 'logos_math', subtitle: 'It from Bit: The Mind behind Mathematics' } },
+        { data: { id: 'q_why_math', label: 'Why does math describe the universe?', type: 'seeker', cluster: 'logos_math',
+          answer: 'Mathematics works because the universe was spoken into being by a rational Mind. Physics is thinking God’s mathematical grammar after Him.',
+          analogy: 'When you read English words on a book page, you do not assume the ink splashed itself into Shakespeare. The grammar proves an author.',
+          scripture: '"In the beginning was the Word (Logos), and the Word was with God, and the Word was God."', ref: 'John 1:1',
+          objection: 'Math might just be a tool invented by human brains to survive, not something out there.',
+          coordinate: 'CNS.03.WHY_MATH_WORKS · WIGNER_DUAL_MODEL'
+        }},
+        { data: { id: 'q_doubt_faith', label: 'What do I do with my doubt?', type: 'seeker', cluster: 'logos_math',
+          answer: 'Doubt is not the opposite of faith; it is the mind testing whether a bridge is strong enough to bear its weight. Honest questions honor God.',
+          analogy: 'A good engineer tests steel girders under stress before driving a train across. God invites that exact inspection.',
+          scripture: '"Test everything; hold fast what is good."', ref: '1 Thessalonians 5:21',
+          objection: 'Churches often tell people to just have blind faith and not ask questions.',
+          coordinate: 'BFP.DG.CANON · ADVERSARIAL_INQUIRY_OVERLAY'
+        }},
+
+        // SUN 4: THE FALL & ENTROPY
+        { data: { id: 'core_entropy', label: 'The Fall & Entropy', type: 'sun', cluster: 'fall_entropy', subtitle: 'Thermodynamics of Decay and Sin' } },
+        { data: { id: 'q_why_suffering', label: 'Why does God allow suffering?', type: 'seeker', cluster: 'fall_entropy',
+          answer: 'Suffering is the real thermodynamic and moral friction of a world that fractured its alignment with the source of life.',
+          analogy: 'If you unplug a refrigerator from the wall outlet, the food spoils over time. The spoiled food is not because electricity is evil, but because the plug was severed.',
+          scripture: '"For we know that the whole creation has been groaning together in the pains of childbirth until now."', ref: 'Romans 8:22',
+          objection: 'An all-powerful God could simply wipe out suffering instantly without waiting.',
+          coordinate: 'LAW.05.THERMO · PRIVATION_DECOHERENCE_MODEL'
+        }},
+
+        // SUN 5: THE MASTER EQUATION
+        { data: { id: 'core_master_eq', label: 'The Master Equation', type: 'sun', cluster: 'master_eq', subtitle: 'χ(X): The Mathematical Consilience of Christ' } },
+        { data: { id: 'q_why_jesus', label: 'Why Jesus over generic spirituality?', type: 'seeker', cluster: 'master_eq',
+          answer: 'Generic spirituality is an idea; Jesus is the historical instantiation where the divine ground entered the physical space-time manifold in person.',
+          analogy: 'Studying the chemical formula for water will not quench someone dying of thirst in the desert. You need the actual cup of water.',
+          scripture: '"He is before all things, and in him all things hold together."', ref: 'Colossians 1:17',
+          objection: 'All religions teach basically the same moral truths; Jesus is just one teacher among many.',
+          coordinate: 'MEQU.10.COHERENCE · ZERO_VETO_CONVERGENCE'
+        }}
+      ],
+      edges: [
+        { data: { source: 'core_resurrection', target: 'q_death_end', label: 'answers' } },
+        { data: { source: 'core_resurrection', target: 'q_forgiveness', label: 'enables' } },
+        { data: { source: 'core_gravity', target: 'q_why_fail', label: 'explains' } },
+        { data: { source: 'core_gravity', target: 'q_does_god_see', label: 'reaches' } },
+        { data: { source: 'core_logos', target: 'q_why_math', label: 'grounds' } },
+        { data: { source: 'core_logos', target: 'q_doubt_faith', label: 'welcomes' } },
+        { data: { source: 'core_entropy', target: 'q_why_suffering', label: 'unpacks' } },
+        { data: { source: 'core_master_eq', target: 'q_why_jesus', label: 'reveals' } },
+
+        // COSMIC BRIDGES CONNECTING THE SUNS
+        { data: { source: 'core_logos', target: 'core_gravity', label: 'Law 01' } },
+        { data: { source: 'core_gravity', target: 'core_entropy', label: 'Thermal Fall' } },
+        { data: { source: 'core_entropy', target: 'core_resurrection', label: 'Negentropy' } },
+        { data: { source: 'core_resurrection', target: 'core_master_eq', label: 'Coherence' } },
+        { data: { source: 'core_logos', target: 'core_master_eq', label: 'Unified Grammar' } }
+      ]
+    };
+
+    // CYTOSCAPE INITIALIZATION
+    const cy = cytoscape({
+      container: document.getElementById('cy'),
+      elements: cosmosData,
+      style: [
+        // BASE NODE
+        {
+          selector: 'node',
+          style: {
+            'label': 'data(label)',
+            'color': '#e2e8f0',
+            'font-size': '11px',
+            'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            'text-valign': 'center',
+            'text-halign': 'center',
+            'text-wrap': 'wrap',
+            'text-max-width': '100px',
+            'text-outline-color': '#07090e',
+            'text-outline-width': '2px',
+            'transition-property': 'background-color, border-color, width, height, opacity',
+            'transition-duration': '0.25s'
+          }
+        },
+        // CORE SUNS (Gravity Wells)
+        {
+          selector: 'node[type="sun"]',
+          style: {
+            'shape': 'hexagon',
+            'width': '85px',
+            'height': '85px',
+            'background-color': '#1f190a',
+            'border-width': '3px',
+            'border-color': '#d4af37',
+            'color': '#ffd700',
+            'font-size': '12px',
+            'font-weight': 'bold',
+            'shadow-blur': '20px',
+            'shadow-color': '#d4af37',
+            'shadow-opacity': 0.5
+          }
+        },
+        // SEEKER QUESTIONS (Orbiting Moons)
+        {
+          selector: 'node[type="seeker"]',
+          style: {
+            'shape': 'round-rectangle',
+            'width': '110px',
+            'height': '38px',
+            'background-color': '#0d1624',
+            'border-width': '1.5px',
+            'border-color': '#38bdf8',
+            'color': '#bae6fd',
+            'font-size': '10px'
+          }
+        },
+        // EDGES
+        {
+          selector: 'edge',
+          style: {
+            'width': 1.5,
+            'line-color': '#1e293b',
+            'curve-style': 'bezier',
+            'target-arrow-shape': 'triangle',
+            'target-arrow-color': '#334155',
+            'arrow-scale': 0.8
+          }
+        },
+        // INTER-SUN BRIDGES
+        {
+          selector: 'edge[source ^= "core_"][target ^= "core_"]',
+          style: {
+            'width': 2.5,
+            'line-color': '#d4af37',
+            'line-style': 'dashed',
+            'target-arrow-color': '#d4af37',
+            'opacity': 0.65
+          }
+        },
+        // HIGHLIGHTS
+        {
+          selector: '.faded',
+          style: {
+            'opacity': 0.12
+          }
+        },
+        {
+          selector: '.highlighted',
+          style: {
+            'border-width': '4px',
+            'border-color': '#fff',
+            'opacity': 1.0,
+            'z-index': 999
+          }
+        }
+      ],
+      layout: {
+        name: 'cose',
+        animate: false,
+        padding: 50,
+        nodeRepulsion: 650000,
+        idealEdgeLength: 120
+      }
+    });
+
+    // INTERACTION LOGIC
+    const emptyState = document.getElementById('emptyState');
+    const nodeDetail = document.getElementById('nodeDetail');
+    const nodeBadge = document.getElementById('nodeBadge');
+    const nodeTitle = document.getElementById('nodeTitle');
+    const nodeSubtitle = document.getElementById('nodeSubtitle');
+    const seekerAnswer = document.getElementById('seekerAnswer');
+    const seekerAnalogy = document.getElementById('seekerAnalogy');
+    const seekerScripture = document.getElementById('seekerScripture');
+    const seekerRef = document.getElementById('seekerRef');
+    const seekerObjection = document.getElementById('seekerObjection');
+    const acadCoordinate = document.getElementById('acadCoordinate');
+
+    // SELECT NODE
+    cy.on('tap', 'node', function(evt) {
+      const node = evt.target;
+      const data = node.data();
+
+      // Focus neighborhood
+      cy.elements().removeClass('faded highlighted');
+      const neighborhood = node.closedNeighborhood();
+      cy.elements().not(neighborhood).addClass('faded');
+      node.addClass('highlighted');
+
+      // Populate Drawer
+      emptyState.style.display = 'none';
+      nodeDetail.style.display = 'block';
+
+      nodeTitle.textContent = data.label;
+      nodeSubtitle.textContent = data.subtitle || (data.cluster ? 'Part of cluster: ' + data.cluster.toUpperCase() : '');
+
+      if (data.type === 'sun') {
+        nodeBadge.textContent = 'Core Principle';
+        nodeBadge.className = 'node-badge badge-gravity';
+        seekerAnswer.textContent = 'This is a foundational gravitational anchor in the Theophysics canon. Explore the orbiting questions connected to it.';
+        seekerAnalogy.textContent = 'In our solar system, planets orbit the sun because of its gravitational mass. Similarly, human questions orbit this core theological-physical principle.';
+        seekerScripture.textContent = '"For by Him all things were created, both in the heavens and on earth."';
+        seekerRef.textContent = 'Colossians 1:16';
+        seekerObjection.textContent = 'Alternative naturalistic or deistic theories propose that laws exist without an underlying personal ground.';
+        acadCoordinate.textContent = 'GROUND.CANON · ZERO_VETO · G1-G9 VERIFIED';
+      } else {
+        nodeBadge.textContent = 'Seeker Question';
+        nodeBadge.className = 'node-badge badge-seeker';
+        seekerAnswer.textContent = data.answer || 'Answer loading...';
+        seekerAnalogy.textContent = data.analogy || 'Analogy loading...';
+        seekerScripture.textContent = data.scripture || 'Scripture anchor...';
+        seekerRef.textContent = data.ref || 'Ref';
+        seekerObjection.textContent = data.objection || 'Objection...';
+        acadCoordinate.textContent = data.coordinate || 'UNCLASSIFIED';
+      }
+    });
+
+    // UN-FADE ON BACKGROUND CLICK
+    cy.on('tap', function(evt) {
+      if (evt.target === cy) {
+        cy.elements().removeClass('faded highlighted');
+      }
+    });
+
+    // PROJECTION TABS SWITCHER
+    const tabSeeker = document.getElementById('tabSeeker');
+    const tabAcademic = document.getElementById('tabAcademic');
+    const viewSeeker = document.getElementById('viewSeeker');
+    const viewAcademic = document.getElementById('viewAcademic');
+
+    function setProjection(mode) {
+      if (mode === 'seeker') {
+        tabSeeker.classList.add('active');
+        tabAcademic.classList.remove('active');
+        viewSeeker.style.display = 'block';
+        viewAcademic.style.display = 'none';
+      } else {
+        tabSeeker.classList.remove('active');
+        tabAcademic.classList.add('active');
+        viewSeeker.style.display = 'none';
+        viewAcademic.style.display = 'block';
+      }
+    }
+
+    tabSeeker.onclick = () => setProjection('seeker');
+    tabAcademic.onclick = () => setProjection('academic');
+
+    // TOPBAR MODE SWITCHER
+    const btnSeeker = document.getElementById('btnSeeker');
+    const btnAcademic = document.getElementById('btnAcademic');
+    btnSeeker.onclick = () => {
+      btnSeeker.classList.add('active');
+      btnAcademic.classList.remove('active');
+      setProjection('seeker');
+    };
+    btnAcademic.onclick = () => {
+      btnAcademic.classList.add('active');
+      btnSeeker.classList.remove('active');
+      setProjection('academic');
+    };
+
+    // CLUSTER FILTER PILLS
+    const pills = document.querySelectorAll('.filter-pills .pill');
+    pills.forEach(pill => {
+      pill.onclick = () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const cluster = pill.dataset.cluster;
+
+        cy.elements().removeClass('faded highlighted');
+        if (cluster === 'all') {
+          cy.animate({ fit: { padding: 40 }, duration: 400 });
+          return;
+        }
+
+        const matches = cy.nodes().filter(n => n.data('cluster') === cluster);
+        const neighborhood = matches.closedNeighborhood();
+        cy.elements().not(neighborhood).addClass('faded');
+        matches.addClass('highlighted');
+        cy.animate({ fit: { eles: neighborhood, padding: 80 }, duration: 450 });
+      };
+    });
+
+    // SEARCH INPUT
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      cy.elements().removeClass('faded highlighted');
+      if (!q) return;
+
+      const matches = cy.nodes().filter(n => {
+        const text = (n.data('label') + ' ' + (n.data('answer') || '')).toLowerCase();
+        return text.includes(q);
+      });
+
+      if (matches.length > 0) {
+        const neighborhood = matches.closedNeighborhood();
+        cy.elements().not(neighborhood).addClass('faded');
+        matches.addClass('highlighted');
+        cy.animate({ fit: { eles: neighborhood, padding: 70 }, duration: 350 });
+      }
+    });
+
+    // HUD BUTTONS
+    document.getElementById('btnFit').onclick = () => cy.animate({ fit: { padding: 40 }, duration: 350 });
+    document.getElementById('btnRecenter').onclick = () => {
+      cy.elements().removeClass('faded highlighted');
+      cy.layout({ name: 'cose', animate: true, padding: 50 }).run();
+    };
+
+    // AUDIO HOOK TOGGLE SIMULATION
+    const audioBtn = document.getElementById('audioPlayBtn');
+    let playing = false;
+    audioBtn.onclick = () => {
+      playing = !playing;
+      audioBtn.textContent = playing ? '❚❚' : '▶';
+      audioBtn.style.background = playing ? '#22c55e' : '#d4af37';
+    };
+  </script>
+</body>
+</html>

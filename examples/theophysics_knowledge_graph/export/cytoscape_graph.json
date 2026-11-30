@@ -1,0 +1,1152 @@
+{
+  "elements": {
+    "nodes": [
+      {
+        "data": {
+          "id": "law_1",
+          "label": "Gravitation (GR)",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 1,
+          "theology_pair": "Sin ↔ Grace",
+          "symmetry": 8,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_1_sin",
+          "label": "Sin",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 1,
+          "term": "Sin",
+          "greek": "hamartia",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_1_grace",
+          "label": "Grace",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 1,
+          "term": "Grace",
+          "greek": "charis",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "law_2",
+          "label": "Motion F=ma",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 2,
+          "theology_pair": "Sin Nature ↔ Grace-as-Force",
+          "symmetry": 9,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_2_sin_nature",
+          "label": "Sin Nature",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 2,
+          "term": "Sin Nature",
+          "direction": "destructive",
+          "equation": "F=ma"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_2_grace_as_force",
+          "label": "Grace-as-Force",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 2,
+          "term": "Grace-as-Force",
+          "greek": "charis",
+          "direction": "constructive",
+          "equation": "F=ma"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "law_3",
+          "label": "Electromagnetism",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 3,
+          "theology_pair": "Truth ↔ Deception",
+          "symmetry": 10,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_3_truth",
+          "label": "Truth",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 3,
+          "term": "Truth",
+          "greek": "aletheia",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_3_deception",
+          "label": "Deception",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 3,
+          "term": "Deception",
+          "greek": "plane",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "law_4",
+          "label": "Strong Force",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 4,
+          "theology_pair": "Love ↔ Captivity",
+          "symmetry": 7,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_4_love",
+          "label": "Love",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Love",
+          "greek": "agapē",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_captivity",
+          "label": "Captivity",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Captivity",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_4_joy",
+          "label": "Joy",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Joy",
+          "greek": "chara",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_peace",
+          "label": "Peace",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Peace",
+          "greek": "eirēnē",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_patience",
+          "label": "Patience",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Patience",
+          "greek": "hypomonē",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_kindness",
+          "label": "Kindness",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Kindness",
+          "greek": "chrēstotēs",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_goodness",
+          "label": "Goodness",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Goodness",
+          "greek": "agathōsynē",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_faithfulness",
+          "label": "Faithfulness",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Faithfulness",
+          "greek": "pistis",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_gentleness",
+          "label": "Gentleness",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Gentleness",
+          "greek": "prautēs",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_4_self_control",
+          "label": "Self-Control",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 4,
+          "term": "Self-Control",
+          "greek": "enkrateia",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "law_5",
+          "label": "Thermodynamics",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 5,
+          "theology_pair": "Judgment ↔ Heat Death",
+          "symmetry": 6,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_5_judgment",
+          "label": "Judgment",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 5,
+          "term": "Judgment",
+          "greek": "krisis",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_5_heat_death",
+          "label": "Heat Death",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 5,
+          "term": "Heat Death",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_5_justice",
+          "label": "Justice",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 5,
+          "term": "Justice",
+          "direction": "destructive",
+          "equation": "α=1"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "term_5_mercy",
+          "label": "Mercy",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 5,
+          "term": "Mercy",
+          "greek": "eleos",
+          "direction": "constructive",
+          "equation": "α=0"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_5_cross",
+          "label": "Cross",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 5,
+          "term": "Cross",
+          "greek": "stauros",
+          "direction": "constructive",
+          "equation": "α=0 + judge=payer"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "law_6",
+          "label": "Information/Shannon",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 6,
+          "theology_pair": "Logos ↔ Chaos",
+          "symmetry": 5,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_6_logos",
+          "label": "Logos",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 6,
+          "term": "Logos",
+          "greek": "logos",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_6_chaos",
+          "label": "Chaos",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 6,
+          "term": "Chaos",
+          "greek": "chaos",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "law_7",
+          "label": "Quantum",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 7,
+          "theology_pair": "Faith ↔ Doubt/Control",
+          "symmetry": 4,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_7_faith",
+          "label": "Faith",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 7,
+          "term": "Faith",
+          "greek": "pistis",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_7_doubt_control",
+          "label": "Doubt/Control",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 7,
+          "term": "Doubt/Control",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "law_8",
+          "label": "Relativity",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 8,
+          "theology_pair": "Grace ↔ Frame Lock",
+          "symmetry": 1,
+          "asymmetric": false
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_8_grace",
+          "label": "Grace",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 8,
+          "term": "Grace",
+          "greek": "charis",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_8_frame_lock",
+          "label": "Frame Lock",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 8,
+          "term": "Frame Lock",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      },
+      {
+        "data": {
+          "id": "law_9",
+          "label": "Weak Force",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 9,
+          "theology_pair": "Moral Conservation",
+          "symmetry": 0,
+          "asymmetric": true
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_9_moral_conservation",
+          "label": "Moral Conservation",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 9,
+          "term": "Moral Conservation",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "law_10",
+          "label": "Coherence",
+          "type": "law",
+          "domain": "theophysics",
+          "law_number": 10,
+          "theology_pair": "Christ ↔ Decoherence",
+          "symmetry": 0,
+          "asymmetric": true
+        },
+        "classes": "law"
+      },
+      {
+        "data": {
+          "id": "term_10_christ",
+          "label": "Christ",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 10,
+          "term": "Christ",
+          "greek": "Christos",
+          "direction": "constructive"
+        },
+        "classes": "spiritual_term constructive"
+      },
+      {
+        "data": {
+          "id": "term_10_decoherence",
+          "label": "Decoherence",
+          "type": "spiritual_term",
+          "domain": "theology",
+          "law_number": 10,
+          "term": "Decoherence",
+          "direction": "destructive"
+        },
+        "classes": "spiritual_term destructive"
+      }
+    ],
+    "edges": [
+      {
+        "data": {
+          "id": "e1",
+          "source": "law_1",
+          "target": "term_1_sin",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e2",
+          "source": "term_1_sin",
+          "target": "law_1",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e3",
+          "source": "law_1",
+          "target": "term_1_grace",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e4",
+          "source": "term_1_grace",
+          "target": "law_1",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e5",
+          "source": "law_2",
+          "target": "term_2_sin_nature",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e6",
+          "source": "term_2_sin_nature",
+          "target": "law_2",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e7",
+          "source": "law_2",
+          "target": "term_2_grace_as_force",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e8",
+          "source": "term_2_grace_as_force",
+          "target": "law_2",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e9",
+          "source": "law_3",
+          "target": "term_3_truth",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e10",
+          "source": "term_3_truth",
+          "target": "law_3",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e11",
+          "source": "law_3",
+          "target": "term_3_deception",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e12",
+          "source": "term_3_deception",
+          "target": "law_3",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e13",
+          "source": "law_4",
+          "target": "term_4_love",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e14",
+          "source": "term_4_love",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e15",
+          "source": "law_4",
+          "target": "term_4_captivity",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e16",
+          "source": "term_4_captivity",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e17",
+          "source": "law_4",
+          "target": "term_4_joy",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e18",
+          "source": "term_4_joy",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e19",
+          "source": "law_4",
+          "target": "term_4_peace",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e20",
+          "source": "term_4_peace",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e21",
+          "source": "law_4",
+          "target": "term_4_patience",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e22",
+          "source": "term_4_patience",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e23",
+          "source": "law_4",
+          "target": "term_4_kindness",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e24",
+          "source": "term_4_kindness",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e25",
+          "source": "law_4",
+          "target": "term_4_goodness",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e26",
+          "source": "term_4_goodness",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e27",
+          "source": "law_4",
+          "target": "term_4_faithfulness",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e28",
+          "source": "term_4_faithfulness",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e29",
+          "source": "law_4",
+          "target": "term_4_gentleness",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e30",
+          "source": "term_4_gentleness",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e31",
+          "source": "law_4",
+          "target": "term_4_self_control",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e32",
+          "source": "term_4_self_control",
+          "target": "law_4",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e33",
+          "source": "law_5",
+          "target": "term_5_judgment",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e34",
+          "source": "term_5_judgment",
+          "target": "law_5",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e35",
+          "source": "law_5",
+          "target": "term_5_heat_death",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e36",
+          "source": "term_5_heat_death",
+          "target": "law_5",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e37",
+          "source": "law_5",
+          "target": "term_5_justice",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e38",
+          "source": "term_5_justice",
+          "target": "law_5",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e39",
+          "source": "law_5",
+          "target": "term_5_mercy",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e40",
+          "source": "term_5_mercy",
+          "target": "law_5",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e41",
+          "source": "law_5",
+          "target": "term_5_cross",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e42",
+          "source": "term_5_cross",
+          "target": "law_5",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e43",
+          "source": "law_6",
+          "target": "term_6_logos",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e44",
+          "source": "term_6_logos",
+          "target": "law_6",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e45",
+          "source": "law_6",
+          "target": "term_6_chaos",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e46",
+          "source": "term_6_chaos",
+          "target": "law_6",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e47",
+          "source": "law_7",
+          "target": "term_7_faith",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e48",
+          "source": "term_7_faith",
+          "target": "law_7",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e49",
+          "source": "law_7",
+          "target": "term_7_doubt_control",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e50",
+          "source": "term_7_doubt_control",
+          "target": "law_7",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e51",
+          "source": "law_8",
+          "target": "term_8_grace",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e52",
+          "source": "term_8_grace",
+          "target": "law_8",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e53",
+          "source": "law_8",
+          "target": "term_8_frame_lock",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e54",
+          "source": "term_8_frame_lock",
+          "target": "law_8",
+          "relationship": "isomorphic_to",
+          "label": "symmetry",
+          "confidence": 1.0
+        },
+        "classes": "isomorphic_to"
+      },
+      {
+        "data": {
+          "id": "e55",
+          "source": "law_9",
+          "target": "term_9_moral_conservation",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e56",
+          "source": "law_10",
+          "target": "term_10_christ",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      },
+      {
+        "data": {
+          "id": "e57",
+          "source": "law_10",
+          "target": "term_10_decoherence",
+          "relationship": "derives_from",
+          "label": "derives",
+          "confidence": 1.0
+        },
+        "classes": "derives_from"
+      }
+    ]
+  }
+}

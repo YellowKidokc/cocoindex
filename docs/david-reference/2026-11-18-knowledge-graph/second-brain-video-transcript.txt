@@ -1,0 +1,116 @@
+Chapter 1: Intro
+0:000 secondsClaude Fable 5 is the most powerful model in the world. And one of the best things that you can do right now while it's still part of your subscription is
+0:077 secondsto point it to your workspace and have it create for you a proper second brain system. And no, I'm not talking about a simple Obsidian graph that doesn't
+0:1515 secondsreally do anything except for show. I'm talking about a proper system, one that maps your whole workspace, cuts your token cost, and finds anything faster
+0:2424 secondsthan your default cloud code. So that is exactly what I did for my setup. And today I'll show you how it works, how to have Fable build one for your workspace,
+0:3232 secondsand how to get the same system running for you before this pricing window closes. Let's dive into it. [music]
+Chapter 2: The second brain graph
+0:4141 secondsSo what we're looking at right now is the entirety of the second brain that Claude Fable 5 made for me. So I have files for my business work. I have files
+0:4949 secondsfor content because I do a lot of content, stuff for personal as well as for my community. And you can see in this second brain system, you have these
+0:5757 secondsdepartments similar to what you would expect, let's say, if you are building out a company second brain. But when I was building out this system along with Fable, I actually wanted to make sure
+1:051 minute, 5 secondsthat this system and this visual is useful as well. Because let's say you're using a default tool for graphing your nodes, your second brain, similar to
+1:141 minute, 14 secondswhat you would expect from something like Obsidian, which is probably the most popular one in the market right now. To me, a data visualization chart like this isn't really useful if it
+1:231 minute, 23 secondsdoesn't tell you any information about what you're seeing here. More often than not, what I'm finding is for people using obsidian as their second brain and this graph view, it is merely just for
+1:321 minute, 32 secondsshow and just for illustrating that you have this fancy connections in your nodes. But for this version of the second brain, apart from it just being a bit more visual and giving me clear view
+1:411 minute, 41 secondsof let's say how many more files I have in my business department versus that of content versus that of my personal workspace. It also gives me a clearer
+1:501 minute, 50 secondsview of my entire agentic operating system which at least for me the way I teach it is if you get these four aspects right your applications your
+Chapter 3: The ARMS framework
+1:591 minute, 59 secondsroutines your memory as well as your skills then you are definitely going to be ahead of 99% of the users of agentic
+2:072 minutes, 7 secondstools like cloud code and as always to make this easy for you I've created this PDF guide that just provides all of the learnings as well as all of the
+2:142 minutes, 14 secondsprinciples that I will talk about in this lesson so that you can either read through it or provide it to your cloud code and it will understand how I made
+2:222 minutes, 22 secondsthis system and you can just find this in the link down below and so here on the blue line you can see which particular applications I have connected to my cloud code whether that's via an
+Chapter 4: Applications: power and risk
+2:302 minutes, 30 secondsMCP connector an API or a CLI tool and you can see when Fable 5 made this for me it identified that I have it connected to Google calendar I have it
+2:382 minutes, 38 secondsconnected to Google Drive and so on and so forth and the reason why that's important is because this application view it gives you visibility on two
+2:452 minutes, 45 secondsthings the first is if you have an application that you are using constantly that is not yet in this blue circle, then that might mean that you
+2:532 minutes, 53 secondswould need to do some work in order to plug that in to cloud code in order to automate that tool. And so in principle, the more nodes that you have in this
+3:003 minutesapplication layer, the more powerful cloud code becomes. But that also has a flip side to it, right? Because the number of nodes that you have in your
+3:083 minutes, 8 secondsapplication layer here doesn't only signify how powerful cloud code is. It also shows the level of trust and correspondingly the risk that you would have when using these agentic platforms.
+3:183 minutes, 18 secondsBecause with a lot of these tools, let's say you're connected to HubSpot for instance, what that basically means is that if Cloud Code can connect and
+3:263 minutes, 26 secondscontrol 100% your HubSpot workspace, then it'll be able to send emails and marketing campaigns to your mailing
+3:333 minutes, 33 secondslist, which can be risky by itself if you don't know what you're doing. And so the second way by which this application layer is going to be useful is if there's an application that you are
+3:413 minutes, 41 secondsactually not using anymore, then it might be worth disconnecting that to cloud code. And this nice graph view actually gives you that whole picture so
+3:503 minutes, 50 secondsthat you can just quickly eyeball which particular applications that yourself or your business or your client would need to disconnect to. Now that's the same principle when it comes to routines.
+Chapter 5: Routines, memory and skills
+3:583 minutes, 58 secondsBecause routines, what are those? They are basically your scheduled tasks that are running in the background. And I've talked about this in several other videos before, but the use of this
+4:074 minutes, 7 secondsyellow area is quite similar to what you would expect with the applications layer as well. If you have a lot of routine set up, then that means that you have a lot of automation set up. So it may mean also that you are saving a lot of time.
+4:184 minutes, 18 secondsHowever, if you have a lot of routines in here and you actually don't remember anymore you setting this up and you actually don't need this particular automation anymore, then it might be
+4:274 minutes, 27 secondsworth retiring it as well. That is at least for me personally is running on my Hermes agent, which if you need a quick reminder of what that does, you can see
+4:344 minutes, 34 secondsthat it is connected to this skill for the daily log skill that actually I can open that file directly from my file
+4:424 minutes, 42 secondsexplorer here on Windows. Or if I zoom in here and actually look at the skill, then I can actually read the skill and
+4:494 minutes, 49 secondswhat it contains straight from this second brain view. And then of course you have your memory layer or the context that you have built up for your
+4:564 minutes, 56 secondsbusiness over time. So for me personally, I have roughly and I didn't know this apparently I already have 35,466
+5:045 minutes, 4 secondsfiles in this folder and Fable was able to map those out and actually create relationships between those nodes and those files. So now let's say I'm
+5:125 minutes, 12 secondslooking for a particular file. Then I can just fully replace my file explorer or my finder in order to just find the specific document that I'm after
+5:205 minutes, 20 secondsstraight from within this second brain system. So let's say I'm looking for this document or this photo which I already know the file name of and I
+5:285 minutes, 28 secondsdon't really need Claude to find it for me. Then it can also show me that and I can even open it straight from here and it will open that on my device. So you
+5:355 minutes, 35 secondscan see this is just a 5x5 grid of profile photos in there that we can use.
+5:395 minutes, 39 secondsAnd then obviously and the last layer which is probably the most important and most useful are the skills. So in this one view you have a clear visibility of
+5:475 minutes, 47 secondswhat your skills are and similar to what I showed before you can also open them and see which files or routines they are connected to. And so with that
+Chapter 6: Using it with clients
+5:565 minutes, 56 secondsframework, if you're building this for someone else or for a client, then you can cleanly and clearly illustrate to them how their whole agentic operating
+6:036 minutes, 3 secondssystem works, how their second brain system is set up, and what are the different departments or fields of work that their current workspace or second
+6:126 minutes, 12 secondsbrain is operating against. And you can even take them through actual files in here and click through it in order to expand any of the folders that you may
+6:216 minutes, 21 secondsbe interested in. And if it's a sufficiently good visualization like this, just like what Cloud Fable did for us, then I think it is also pretty useful, right? Because this is probably
+6:306 minutes, 30 secondsa much better way to communicate the idea of a second brain system and how your whole workspace looks like versus just showing literally a folder in your
+6:386 minutes, 38 secondsworkspace, which for me, that whole second brain system that just represents all of the files and all of the folders that they have in this robo workspace.
+6:456 minutes, 45 secondsSo, if you're taking someone through their workspace, it is probably much better and much easier to take them through those ideas in this view rather
+6:536 minutes, 53 secondsthan that folder structure. But no matter how good or fancy or flashy this visualization is, I would say that it
+Chapter 7: Why the graph is only 30
+7:007 minutesonly captures around 30% of the value of a second brain system. Because the other 70% has to do with the day-to-day work
+7:077 minutes, 7 secondsthat you ask Claude to do for you. And a question you should ask yourself is with this second brain system that I'm implementing, am I actually getting cla
+7:157 minutes, 15 secondsto retrieve documents from our memory, from our second brain much faster? And often more importantly, is it getting
+7:227 minutes, 22 secondsthose at a lower token cost? Because if you set up this whole second brain system, but it either slows you down or it ends up costing you much more just to
+7:307 minutes, 30 secondsfind files in here, then it's probably not worth setting up. And at least for me, with this system that Fable has set up, it was able to do those two things.
+7:377 minutes, 37 secondsIt was able to retrieve things faster as well as for cheaper. And I'll show you how it works and how I guided Fable to create the system for me in a bit. But
+Chapter 8: Live test: faster and cheaper
+7:457 minutes, 45 secondsjust to show it with a quick test, what I have here are two cloud code sessions.
+7:497 minutes, 49 secondsThis one already has that second brain system implemented and this blue one doesn't. So what I'll do now is just send these two messages, these two
+7:577 minutes, 57 secondsprompts at the same time. And then by the end of it, we will see which of them will get the answer fastest. And number two, if we are saving tokens using this second brain system. And there you go.
+8:068 minutes, 6 secondsAt least for speed, this one already has the answer for us. While the one that is using the default cloud code without
+8:138 minutes, 13 secondsthat second brain system is still channeling and thinking through it and basically using these default finders like GP and Glob in order to find your
+8:228 minutes, 22 secondsfiles for you. And when both of those tasks have finished, what I can do now is just type in /context in order to just find out how much tokens each of
+8:308 minutes, 30 secondsthese have used. So the way to read this in case it's your first time seeing it is that these system prompts, tools, memory files, and skills, those are
+8:388 minutes, 38 secondspre-injected on every session that you start. That's why they are mostly fixed as you can see. But the messages here, this purple area, that is what Claude
+8:458 minutes, 45 secondsactually did in that session. And you can see for me with this second brain system, it only took around 30,000 tokens to get to the answer. While for
+8:538 minutes, 53 secondsthe default Claude code, it took around 50,000. So there's roughly around a 40% savings there, which is pretty good. Now
+9:009 minutesI did also ask Fable to of course do a few more tests just to verify that and it basically spun up that same test for default cloud code versus the second brain system that it built and it's passing those criteria for each of them.
+9:119 minutes, 11 secondsNow because each of our workspace is actually quite different. So the way that I use cloud code and the files and the folders that I have in that robo workspace is probably different versus
+9:199 minutes, 19 secondsyours. So I think what's most helpful is if I give you the principles of how you can guide Fable to create the perfect second brain for your system. But in
+9:279 minutes, 27 secondscase you're curious, the design system that it created for me is also pretty interesting. So I'll just go through that for a bit because basically what it did is every time I interact with it or
+Chapter 9: How it works under the hood
+9:359 minutes, 35 secondsI ask it to retrieve a piece from our memory, it uses this custom code that it created called brain.js stands for JavaScript. And if I pull back that
+9:429 minutes, 42 secondssession from earlier, you can see here that it is invoking that brain.js at the beginning of this retrieval task. And what it does after is quite simple.
+9:509 minutes, 50 secondsLet's say we ask it which TTS voice we used. It essentially just strips down the keywords there which is just TTS voice in this case and other filler
+9:589 minutes, 58 secondswords like which do we use those are discarded and at this point for all of these the reason why it is able to save on tokens is because this is
+10:0610 minutes, 6 secondsdeterministic code so it's not really invoking the model in order to do all of these things because I have a lot of indexes and reference maps in my own
+10:1510 minutes, 15 secondsworkspace in my own second brain it can actually do this where it gives the possible sources a score without opening or necessarily reading any of them yet.
+10:2310 minutes, 23 secondsAnd then when it finds the highest score, basically the file or the markdown file that has the highest likelihood where that particular
+10:3010 minutes, 30 secondsinformation is stored, then it opens that. But it doesn't read the whole thing. It actually checks if there's a particular section where that answer may
+10:3810 minutes, 38 secondsbe obtained. So it works in multiple layers in order to just prevent it from reading irrelevant files. And then it says here if the section is a pointer to
+10:4710 minutes, 47 secondssomewhere else, then the code just follows that pointer. Again, this is deterministic code. And then once it has that answer, it now provides that to the
+10:5410 minutes, 54 secondsLLM which is now the model answers back to you. But like I said, that's the system that works for me. It may not work for you necessarily. And so the
+Chapter 10: Build your own second brain
+11:0211 minutes, 2 secondsprinciple of how you can guide Fable 5 in order to do this for you is probably more useful. And the core of it really is two things. The first one is I just
+11:1011 minutes, 10 secondsprompted CloudFable 5 to do this/last 30 days skill, which is this skill by Matt Van Horn, who is the co-founder of Lyft.
+11:1711 minutes, 17 secondsAnd what that does essentially is it will scour the web across Reddit, across Twitter, YouTube, Hacker News and other several sources in order to find at
+11:2511 minutes, 25 secondsleast for this case the best practices when it comes to second brain system. So I just had it pull and do a deep research on that information and use
+11:3211 minutes, 32 secondsthat information as well as scanning our workspace in order to create that system for us. The other thing is because I'm a bit closer to this space, I actually
+11:3911 minutes, 39 secondsknow of a few memory projects which are these open- source repositories that I think would be good resources for Fable.
+11:4611 minutes, 46 secondsSo if you want to use these as well, you can just take a screenshot of this and include that in your prompt to fable 5.
+11:5111 minutes, 51 secondsTo give an example, this QMD project, which I think stands for query my docs, that's from Toby, the founder of Shopify, which essentially just applies
+11:5811 minutes, 58 secondsthe principle of semantic search to your memory system. There is this system by Gary Tan, the CEO of Y Combinator on what he uses as his second brain, which
+12:0612 minutes, 6 secondshe calls Gbrain. And then there is another open source repo that is now actually funded by Y Combinator called Graphify that just creates smarter
+12:1412 minutes, 14 secondsconnections between your files and folders. So I just gave all these three to Fable and to ask it to go through these repositories, consider them and
+12:2212 minutes, 22 secondsbuild out the perfect second brain system for my workspace. And the other helpful thing when it comes to creating at least this visual is that you can
+12:2912 minutes, 29 secondsactually ask Fable to set a slashgo to make sure that let's say if you're changing layouts in here or you're moving nodes around, it can actually check its own work to make sure that
+12:3712 minutes, 37 secondsthere is no lag for the user. Similar with every time that I reload this and it refreshes. I also set a slash goal there in order to make sure that it
+12:4512 minutes, 45 secondsloads under 10 seconds and that it should continuously optimize the whole interface up until it gets to that point. So that's just one way for you to
+12:5312 minutes, 53 secondsimprove I guess the user experience if this visual view is something that you are after. But there you go. This is my second brain system. It is I think a
+Chapter 11: Verdict and free guide
+13:0213 minutes, 2 secondsgood way for you to use Claude Fable 5 while it's here in the non-usagebased pricing. It's a really powerful model and if you're looking to upgrade your
+13:1013 minutes, 10 secondssecond brain system and the way that your context and your memory is set up, then I think you can offload a lot of that work while Fable is part of your
+13:1713 minutes, 17 secondssubscription. And again, the whole PDF guide of how I set this up so that you can just give that to Claude and go through this exercise yourself as well.
+13:2413 minutes, 24 secondsYou can just find that in the pin comment below. But that's it for this one. As always, thank you for watching until the end and I'll see you all next time. Cheers. [music]
+
+Sync to video time

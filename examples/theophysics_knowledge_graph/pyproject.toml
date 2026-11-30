@@ -1,0 +1,18 @@
+[project]
+name = "theophysics-knowledge-graph"
+version = "0.1.0"
+description = "CocoIndex example: extract a Theophysics document graph and visualize it with Cytoscape.js."
+requires-python = ">=3.11"
+dependencies = [
+    "cocoindex[neo4j]>=1.0.7",
+    "instructor",
+    "litellm!=1.107.0",
+    "pydantic",
+    "python-docx",
+    "pymupdf",
+    "python-dotenv",
+    "neo4j",
+]
+
+[tool.setuptools]
+py-modules = ["main", "export_cytoscape"]
